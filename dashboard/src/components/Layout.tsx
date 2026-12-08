@@ -28,6 +28,15 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { useRole, type UserRole } from '../hooks/useRole';
+import { Modal } from './Modal';
+import { copyToClipboard } from '../utils/clipboard';
+
+// The two ways a release reaches a running install, as the README and docs/14 give them. The dashboard cannot run
+// either itself: the operator copies one into a shell on the host.
+const UPGRADE_COMMANDS = {
+  image: 'docker compose pull openwa-api && docker compose up -d --no-build',
+  source: 'git pull && docker compose up -d --build',
+} as const;
 import { languageOptions, resolveSupportedLanguage, rtlLanguages, type SupportedLanguage } from '../i18n';
 import { healthApi, infraApi } from '../services/api';
 import { isComposingKey } from '../utils/composition';
@@ -100,6 +109,8 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
   // session-scoped key and a key blocked from infra:read, and answers quietly when GitHub is unreachable or the check
   // is turned off.
   const [update, setUpdate] = useState<{ latest: string; url: string } | null>(null);
+  const [updateOpen, setUpdateOpen] = useState(false);
+  const [copyResult, setCopyResult] = useState<{ command: string; ok: boolean } | null>(null);
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
   const languageMenuRef = useRef<HTMLDivElement>(null);
   const languageButtonRef = useRef<HTMLButtonElement>(null);
@@ -266,15 +277,15 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
               <span className="brand-name">{t('common.appName')}</span>
               <span className="brand-version">v{version}</span>
               {update && (
-                <a
+                <button
+                  type="button"
                   className="brand-update"
-                  href={update.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => setUpdateOpen(true)}
                   title={t('common.updateAvailable', { version: update.latest })}
+                  aria-haspopup="dialog"
                 >
                   {t('common.updateAvailable', { version: update.latest })}
-                </a>
+                </button>
               )}
             </div>
           )}
@@ -381,6 +392,50 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
           <Outlet />
         </ErrorBoundary>
       </main>
+
+      {update && (
+        <Modal
+          open={updateOpen}
+          onClose={() => setUpdateOpen(false)}
+          title={t('common.updateTitle', { version: update.latest })}
+          footer={
+            <button className="btn-secondary" onClick={() => setUpdateOpen(false)}>
+              {t('common.close')}
+            </button>
+          }
+        >
+          <p>{t('common.updateBody', { current: version, version: update.latest })}</p>
+          <p>
+            <a href={update.url} target="_blank" rel="noopener noreferrer">
+              {t('common.updateReleaseNotes')}
+            </a>
+          </p>
+          {(
+            [
+              ['common.updateDocker', UPGRADE_COMMANDS.image],
+              ['common.updateGit', UPGRADE_COMMANDS.source],
+            ] as const
+          ).map(([label, command]) => (
+            <div key={command}>
+              <p>{t(label)}</p>
+              <pre>
+                <code>{command}</code>
+              </pre>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={async () => {
+                  const ok = await copyToClipboard(command);
+                  setCopyResult({ command, ok });
+                }}
+              >
+                {copyResult?.command === command && copyResult.ok ? t('common.updateCopied') : t('common.updateCopy')}
+              </button>
+              {copyResult?.command === command && !copyResult.ok && <p role="alert">{t('common.copyFailed')}</p>}
+            </div>
+          ))}
+        </Modal>
+      )}
     </div>
   );
 }

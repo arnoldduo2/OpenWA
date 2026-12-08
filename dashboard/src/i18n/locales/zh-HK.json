@@ -8,6 +8,13 @@
   "common": {
     "appName": "OpenWA",
     "updateAvailable": "v{{version}} 已發佈",
+    "updateTitle": "更新至 v{{version}}",
+    "updateBody": "您正在運行 v{{current}}，v{{version}} 版本已可用。",
+    "updateReleaseNotes": "查看發布說明",
+    "updateDocker": "Docker（拉取已發布的映像）：",
+    "updateGit": "原始碼檢出（從 git 重新建置）：",
+    "updateCopy": "複製指令",
+    "updateCopied": "已複製",
     "loading": "正在載入...",
     "cancel": "取消",
     "delete": "刪除",

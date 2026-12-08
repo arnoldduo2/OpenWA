@@ -8,6 +8,13 @@
   "common": {
     "appName": "OpenWA",
     "updateAvailable": "v{{version}} उपलब्ध है",
+    "updateTitle": "v{{version}} पर अपडेट करें",
+    "updateBody": "आप v{{current}} चला रहे हैं। v{{version}} उपलब्ध है।",
+    "updateReleaseNotes": "रिलीज़ नोट्स देखें",
+    "updateDocker": "Docker (प्रकाशित इमेज खींचें):",
+    "updateGit": "सोर्स चेकआउट (git से दोबारा बिल्ड करें):",
+    "updateCopy": "कमांड कॉपी करें",
+    "updateCopied": "कॉपी हो गया",
     "loading": "लोड हो रहा है...",
     "cancel": "रद्द करें",
     "delete": "हटाएं",

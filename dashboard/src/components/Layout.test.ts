@@ -385,8 +385,8 @@ test('an unscoped admin key still checks for a newer release', async () => {
 test('the update notice keeps its whole text in its title as well as its name', async () => {
   updateCheck = { current: '0.26.0', latest: '0.27.0', updateAvailable: true, releaseUrl: 'https://example.test/r' };
   renderLayout();
-  const link = await rtl.screen.findByRole('link', { name: 'v0.27.0 available' });
-  assert.equal(link.getAttribute('title'), 'v0.27.0 available');
+  const button = await rtl.screen.findByRole('button', { name: 'v0.27.0 available' });
+  assert.equal(button.getAttribute('title'), 'v0.27.0 available');
 });
 
 // The sidebar offers the Number Checker to every role; a viewer key gets the page with its Check buttons disabled.

@@ -8,6 +8,13 @@
   "common": {
     "appName": "OpenWA",
     "updateAvailable": "v{{version}} disponible",
+    "updateTitle": "Actualizar a v{{version}}",
+    "updateBody": "Estás ejecutando v{{current}}. La versión v{{version}} está disponible.",
+    "updateReleaseNotes": "Ver notas de la versión",
+    "updateDocker": "Docker (descargar la imagen publicada):",
+    "updateGit": "Código fuente (recompilar desde git):",
+    "updateCopy": "Copiar comando",
+    "updateCopied": "Copiado",
     "loading": "Cargando...",
     "cancel": "Cancelar",
     "delete": "Eliminar",

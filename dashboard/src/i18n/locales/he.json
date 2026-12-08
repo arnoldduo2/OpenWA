@@ -8,6 +8,13 @@
   "common": {
     "appName": "OpenWA",
     "updateAvailable": "גרסה v{{version}} זמינה",
+    "updateTitle": "עדכון ל-v{{version}}",
+    "updateBody": "אתה מריץ v{{current}}. הגרסה v{{version}} זמינה.",
+    "updateReleaseNotes": "הצגת הערות השחרור",
+    "updateDocker": "Docker (משיכת התמונה שפורסמה):",
+    "updateGit": "קוד מקור (בנייה מחדש מ-git):",
+    "updateCopy": "העתקת הפקודה",
+    "updateCopied": "הועתק",
     "loading": "טוען...",
     "cancel": "ביטול",
     "delete": "מחיקה",

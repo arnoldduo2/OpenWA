@@ -8,6 +8,13 @@
   "common": {
     "appName": "OpenWA",
     "updateAvailable": "v{{version}} tersedia",
+    "updateTitle": "Perbarui ke v{{version}}",
+    "updateBody": "Anda menjalankan v{{current}}. Versi v{{version}} tersedia.",
+    "updateReleaseNotes": "Lihat catatan rilis",
+    "updateDocker": "Docker (tarik image yang dipublikasikan):",
+    "updateGit": "Checkout sumber (bangun ulang dari git):",
+    "updateCopy": "Salin perintah",
+    "updateCopied": "Tersalin",
     "loading": "Memuat...",
     "cancel": "Batal",
     "delete": "Hapus",

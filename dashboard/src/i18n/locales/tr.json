@@ -8,6 +8,13 @@
   "common": {
     "appName": "OpenWA",
     "updateAvailable": "v{{version}} mevcut",
+    "updateTitle": "v{{version}} sürümüne güncelle",
+    "updateBody": "v{{current}} sürümünü çalıştırıyorsunuz. v{{version}} sürümü kullanılabilir.",
+    "updateReleaseNotes": "Sürüm notlarını görüntüle",
+    "updateDocker": "Docker (yayımlanan imajı çek):",
+    "updateGit": "Kaynak kodu (git'ten yeniden derle):",
+    "updateCopy": "Komutu kopyala",
+    "updateCopied": "Kopyalandı",
     "loading": "Yükleniyor...",
     "cancel": "İptal",
     "delete": "Sil",

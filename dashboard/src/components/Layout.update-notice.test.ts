@@ -85,16 +85,16 @@ test('Layout clears stale update notice when actor switches to non-admin or scop
     );
 
   const view = rtl.render(renderWith('admin', false));
-  await rtl.screen.findByRole('link', { name: 'v0.27.0 available' });
+  await rtl.screen.findByRole('button', { name: 'v0.27.0 available' });
 
   view.rerender(renderWith('operator', false));
-  assert.equal(rtl.screen.queryByRole('link', { name: 'v0.27.0 available' }), null);
+  assert.equal(rtl.screen.queryByRole('button', { name: 'v0.27.0 available' }), null);
 
   view.rerender(renderWith('admin', false));
-  await rtl.screen.findByRole('link', { name: 'v0.27.0 available' });
+  await rtl.screen.findByRole('button', { name: 'v0.27.0 available' });
 
   view.rerender(renderWith('admin', true));
-  assert.equal(rtl.screen.queryByRole('link', { name: 'v0.27.0 available' }), null);
+  assert.equal(rtl.screen.queryByRole('button', { name: 'v0.27.0 available' }), null);
   client.clear();
 });
 
@@ -135,7 +135,7 @@ test('an admin blocked from infra:read is not sent the update check', async () =
 
   // The same admin blocking nothing is sent it, and shown the release it names.
   renderAs([]);
-  await rtl.screen.findByRole('link', { name: 'v0.27.0 available' });
+  await rtl.screen.findByRole('button', { name: 'v0.27.0 available' });
   rtl.cleanup();
   requested.length = 0;
 
@@ -147,5 +147,48 @@ test('an admin blocked from infra:read is not sent the update check', async () =
     [],
     'the update check was sent to a key that blocks infra:read',
   );
+  client.clear();
+});
+
+test('the update dialog lists both upgrade commands and the release notes link for an admin', async () => {
+  globalThis.fetch = ((input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url.includes('/api/app-info')) return Promise.resolve(json({ version: '0.26.0', appVersion: '0.26.0' }));
+    if (url.includes('/api/infra/update-check')) {
+      return Promise.resolve(
+        json({ updateAvailable: true, latest: '0.27.0', releaseUrl: 'https://example.test/releases/0.27.0' }),
+      );
+    }
+    return Promise.resolve(json({}));
+  }) as typeof fetch;
+
+  const client = new QueryClient();
+  rtl.render(
+    createElement(
+      QueryClientProvider,
+      { client },
+      createElement(
+        MemoryRouter,
+        { initialEntries: ['/'] },
+        createElement(
+          ToastProvider,
+          null,
+          createElement(
+            RoleContext.Provider,
+            { value: makeRoleValue('admin', false) },
+            createElement(Layout, { onLogout: () => {}, userRole: 'admin' }),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  rtl.fireEvent.click(await rtl.screen.findByRole('button', { name: 'v0.27.0 available' }));
+  const dialog = await rtl.screen.findByRole('dialog');
+  const dialogText = dialog.textContent ?? '';
+  assert.ok(dialogText.includes('docker compose pull openwa-api && docker compose up -d --no-build'));
+  assert.ok(dialogText.includes('git pull && docker compose up -d --build'));
+  const releaseLink = rtl.within(dialog).getByRole('link', { name: 'View release notes' });
+  assert.equal(releaseLink.getAttribute('href'), 'https://example.test/releases/0.27.0');
   client.clear();
 });
